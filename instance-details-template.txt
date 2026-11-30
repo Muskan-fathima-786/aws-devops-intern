@@ -1,9 +1,0 @@
-Instance Name: module02-web-server
-Instance ID: (fill in from console)
-Instance Type: (fill in)
-AMI: Amazon Linux 2023
-Public IP: (fill in)
-Private IP: (fill in)
-Availability Zone: (fill in)
-Security Group: (fill in)
-Key Pair Name: (fill in; never include the key contents)
