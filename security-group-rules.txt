@@ -1,6 +1,0 @@
-Inbound Rules:
-SSH | TCP | 22 | My IP only
-HTTP | TCP | 80 | 0.0.0.0/0 (public website)
-
-Outbound Rules:
-Default outbound rules, as configured for the lab. Review before use.
