@@ -1,0 +1,34 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Module 05 - AWS Lambda and Serverless Task API
+
+Resources:
+  TaskApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: lambda_function.lambda_handler
+      Runtime: python3.12
+      Timeout: 10
+      MemorySize: 128
+      Events:
+        HelloRoute:
+          Type: HttpApi
+          Properties:
+            Path: /hello
+            Method: GET
+        GetTasksRoute:
+          Type: HttpApi
+          Properties:
+            Path: /tasks
+            Method: GET
+        CreateTaskRoute:
+          Type: HttpApi
+          Properties:
+            Path: /tasks
+            Method: POST
+
+Outputs:
+  ApiUrl:
+    Description: API Gateway HTTP API endpoint
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}"
